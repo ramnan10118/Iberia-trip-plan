@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F1E8">
+<title>Iberia 2026 — Spain &amp; Portugal Flight Plan</title>
+<meta name="description" content="Three ways to book the same Spain & Portugal trip — compared.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1E8;
+    --paper: #FDFCF8;
+    --ink: #1A1917;
+    --muted: #6E6A62;
+    --line: #DCD7C9;
+    --spain: #A63E2A;
+    --portugal: #2A5A87;
+    --alert: #C13D3D;
+    --gold: #A9821F;
+    --v1: #2A5A87;
+    --v2: #4A6B3E;
+    --v4: #7A4A6B;
+    --shadow: 0 1px 2px rgba(26,25,23,0.06), 0 8px 24px rgba(26,25,23,0.07);
+    --shadow-lift: 0 2px 4px rgba(26,25,23,0.08), 0 16px 40px rgba(26,25,23,0.12);
+    --radius: 14px;
+    --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); }
+  body {
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 72px 0 40px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 10%, rgba(166,62,42,0.07), transparent),
+      radial-gradient(ellipse 50% 45% at 10% 90%, rgba(42,90,135,0.07), transparent);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .eyebrow::before {
+    content: ''; width: 36px; height: 1px;
+    background: var(--muted); display: inline-block;
+  }
+  .eyebrow .blink {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2.4s ease-in-out infinite;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(44px, 8.5vw, 78px);
+    font-weight: 700; line-height: 1.02;
+    letter-spacing: -0.035em; margin-bottom: 8px;
+    animation: fadeUp 0.7s 0.08s ease both;
+  }
+  h1 .amp { color: var(--portugal); font-weight: 500; margin: 0 4px; }
+  h1 .es { color: var(--spain); }
+  .tagline {
+    font-size: 16px; color: var(--muted);
+    margin-top: 14px; max-width: 46ch;
+    animation: fadeUp 0.7s 0.16s ease both;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.8); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ SKY DIVIDER (plane crossing) ============ */
+  .sky-divider {
+    position: relative;
+    height: 26px;
+    margin: 44px 0 -22px;
+    overflow: hidden;
+  }
+  .sky-divider::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 1px dashed var(--line);
+  }
+  .sky-divider .flyer {
+    position: absolute; top: 2px; left: -6%;
+    font-size: 15px; opacity: 0.8;
+    animation: flyAcross 16s linear infinite;
+  }
+  .sky-divider .flyer::after {
+    content: '····';
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 2px;
+    margin-right: 4px;
+    opacity: 0.5;
+  }
+  @keyframes flyAcross {
+    from { left: -6%; }
+    to   { left: 104%; }
+  }
+
+  /* ============ SECTION HEADINGS ============ */
+  .sec-head {
+    display: flex; align-items: baseline; gap: 16px;
+    margin: 56px 0 20px;
+  }
+  .sec-head h2 {
+    font-family: var(--display);
+    font-size: clamp(22px, 4vw, 29px); font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .sec-head .sec-no {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--gold); letter-spacing: 0.15em; font-weight: 700;
+  }
+
+  /* ============ COMPARISON TABLE ============ */
+  .compare {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .compare th, .compare td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .compare th {
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 11px;
+    position: sticky; top: 0;
+  }
+  .compare th.v-head { text-align: center; border-bottom: 3px solid var(--ink); }
+  .compare th.v-head[data-v="v1"] { border-bottom-color: var(--v1); }
+  .compare th.v-head[data-v="v2"] { border-bottom-color: var(--v2); }
+  .compare th.v-head[data-v="v4"] { border-bottom-color: var(--v4); }
+  .compare td.attr { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .compare tr:last-child td { border-bottom: none; }
+  .compare tbody tr { transition: background 0.15s ease; }
+  .compare tbody tr:hover { background: rgba(26,25,23,0.025); }
+  .compare .win {
+    display: inline-block;
+    background: var(--ink); color: var(--bg);
+    padding: 1px 6px; border-radius: 3px;
+    font-size: 10px; margin-left: 4px;
+  }
+  .compare .warn-flag {
+    display: inline-block;
+    background: var(--alert); color: var(--bg);
+    padding: 1px 6px; border-radius: 3px;
+    font-size: 10px; margin-left: 4px; font-weight: 500;
+  }
+  .compare .note { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* ============ TABS ============ */
+  .tabbar-outer {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(var(--bg) 82%, rgba(244,241,232,0));
+    padding-top: 10px;
+    margin: 40px 0 28px;
+  }
+  .tabbar {
+    position: relative;
+    display: flex; gap: 2px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; background: none; border: none;
+    font-family: inherit; text-align: left;
+    padding: 14px 18px 16px;
+    cursor: pointer;
+    white-space: nowrap; flex-shrink: 0;
+    border-radius: 8px 8px 0 0;
+    transition: background 0.18s ease;
+  }
+  .tab:hover { background: rgba(26,25,23,0.04); }
+  .tab-label {
+    display: block;
+    font-family: var(--display);
+    font-size: 14.5px; font-weight: 600; letter-spacing: 0;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .tab-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px; color: var(--muted); letter-spacing: 0.03em;
+    margin-top: 2px;
+  }
+  .tab[aria-selected="true"] .tab-label { color: var(--tabc, var(--ink)); }
+  .tab-ink {
+    position: absolute; bottom: -1px; left: 0;
+    height: 3px; width: 0;
+    background: var(--tabc, var(--ink));
+    border-radius: 2px 2px 0 0;
+    transition: transform 0.35s cubic-bezier(0.55, 0, 0.1, 1), width 0.35s cubic-bezier(0.55, 0, 0.1, 1), background 0.25s ease;
+  }
+
+  /* ============ PANELS ============ */
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-intro {
+    font-size: 14.5px; line-height: 1.65; color: var(--ink);
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+  .panel-intro strong {
+    display: block; font-family: var(--display);
+    font-size: 15.5px; font-weight: 600; margin-bottom: 4px;
+  }
+  .panel[data-v="v1"] .panel-intro { background: rgba(42,90,135,0.06);  border-left: 3px solid var(--v1); }
+  .panel[data-v="v2"] .panel-intro { background: rgba(74,107,62,0.08);  border-left: 3px solid var(--v2); }
+  .panel[data-v="v4"] .panel-intro { background: rgba(122,74,107,0.08); border-left: 3px solid var(--v4); }
+  .panel[data-v="v1"] .panel-intro strong { color: var(--v1); }
+  .panel[data-v="v2"] .panel-intro strong { color: var(--v2); }
+  .panel[data-v="v4"] .panel-intro strong { color: var(--v4); }
+
+  /* ============ BOARDING PASSES ============ */
+  .passes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+  .pass {
+    position: relative;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .pass:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .pass::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 5px;
+    background: var(--passc, var(--ink));
+  }
+  .pass-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 14px 18px 10px 22px;
+  }
+  .pass-airline {
+    font-family: var(--display);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--passc, var(--ink));
+  }
+  .pass-kind {
+    font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pass-route {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 20px 14px 22px;
+  }
+  .pass-ap { text-align: center; }
+  .pass-flag { display: block; font-size: 14px; margin-bottom: 2px; }
+  .pass-code {
+    font-family: var(--display);
+    font-size: 25px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1;
+  }
+  .pass-time { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .pass-time sup { font-size: 8px; color: var(--alert); font-weight: 700; }
+  .pass-mid { position: relative; text-align: center; }
+  .pass-mid .dur {
+    font-family: var(--display);
+    font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0.02em;
+    display: block; margin-bottom: 4px;
+  }
+  .pass-mid .track { position: relative; height: 16px; }
+  .pass-mid .track::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 1.5px dashed var(--line);
+  }
+  .pass-mid .track .mini-plane {
+    position: absolute; top: 50%; left: 0;
+    transform: translate(-50%, -58%);
+    font-size: 12px; line-height: 1;
+    animation: slidePlane 5s ease-in-out infinite;
+  }
+  @keyframes slidePlane {
+    0%   { left: 8%; opacity: 0; }
+    12%  { opacity: 1; }
+    88%  { opacity: 1; }
+    100% { left: 92%; opacity: 0; }
+  }
+  .pass-mid .via {
+    font-family: var(--mono);
+    font-size: 9.5px; color: var(--muted); letter-spacing: 0.1em;
+    display: block; margin-top: 5px; text-transform: uppercase;
+  }
+  .pass-tear {
+    position: relative;
+    border-top: 2px dashed var(--line);
+    margin: 0 -1px;
+  }
+  .pass-tear::before, .pass-tear::after {
+    content: '';
+    position: absolute; top: -9px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .pass-tear::before { left: -10px; clip-path: inset(0 0 0 50%); }
+  .pass-tear::after  { right: -10px; clip-path: inset(0 50% 0 0); }
+  .pass-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 18px 13px 22px;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .pass-date {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink); font-weight: 500;
+  }
+  .pass-bags { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+  .pass-barcode {
+    height: 24px; width: 74px; flex-shrink: 0;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 1.5px, transparent 1.5px 4px,
+      var(--ink) 4px 6.5px, transparent 6.5px 8px,
+      var(--ink) 8px 9px, transparent 9px 12.5px);
+    opacity: 0.75;
+    border-radius: 1px;
+  }
+  .pass-price {
+    font-family: var(--display);
+    font-size: 23px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .pass-warn {
+    margin: 0 18px 14px 22px;
+    font-family: var(--mono);
+    font-size: 10px; color: var(--alert); letter-spacing: 0.04em;
+  }
+  .fare-total {
+    display: flex; justify-content: flex-end; align-items: baseline; gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 2px 4px 34px;
+  }
+  .fare-total b {
+    font-family: var(--display);
+    font-size: 27px; color: var(--ink); font-weight: 700; letter-spacing: -0.02em;
+  }
+
+  /* ============ ROUTE RIBBON ============ */
+  .ribbon {
+    display: flex; align-items: center;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 18px;
+    margin-bottom: 10px;
+  }
+  .ribbon::-webkit-scrollbar { display: none; }
+  .stop {
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    flex-shrink: 0;
+  }
+  .stop-flag { font-size: 16px; line-height: 1; }
+  .stop-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 2.5px solid var(--ink); background: var(--bg);
+  }
+  .stop[data-c="spain"]    .stop-dot { border-color: var(--spain); }
+  .stop[data-c="portugal"] .stop-dot { border-color: var(--portugal); }
+  .stop-name {
+    font-family: var(--display);
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink); white-space: nowrap;
+  }
+  .stop-n {
+    font-family: var(--mono);
+    font-size: 9px; color: var(--muted); white-space: nowrap;
+  }
+  .leg {
+    flex: 1 0 34px;
+    min-width: 34px;
+    height: 2px; margin: 0 6px 30px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  }
+
+  /* ============ DAY TIMELINE ============ */
+  .days { margin-top: 10px; }
+  .day {
+    display: grid; grid-template-columns: 76px 1fr;
+    gap: 24px; padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .day.in { opacity: 1; transform: translateY(0); }
+  .day-date { padding-top: 2px; }
+  .day-num {
+    font-family: var(--display);
+    font-size: 32px; font-weight: 700; line-height: 1;
+    margin-bottom: 4px; letter-spacing: -0.03em;
+  }
+  .day-mon {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .day-body { padding-left: 18px; border-left: 2px solid var(--line); position: relative; }
+  .day-body::before {
+    content: '';
+    position: absolute; left: -5px; top: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--line);
+  }
+  .day[data-c="spain"] .day-body     { border-left-color: var(--spain); }
+  .day[data-c="spain"] .day-body::before { background: var(--spain); }
+  .day[data-c="portugal"] .day-body  { border-left-color: var(--portugal); }
+  .day[data-c="portugal"] .day-body::before { background: var(--portugal); }
+  .day[data-c="transit"] .day-body   { border-left-color: var(--muted); border-left-style: dotted; }
+  .day[data-c="transit"] .day-body::before { background: var(--muted); }
+  .day[data-c="bus"] .day-body       { border-left-color: var(--v2); border-left-style: dashed; }
+  .day[data-c="bus"] .day-body::before { background: var(--v2); }
+  .day-city {
+    font-family: var(--display);
+    font-size: 12.5px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .day[data-c="spain"] .day-city .place    { color: var(--spain); }
+  .day[data-c="portugal"] .day-city .place { color: var(--portugal); }
+  .day-plan { font-size: 15px; line-height: 1.55; }
+  .day-note {
+    display: block; margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 10px; color: var(--muted); letter-spacing: 0.03em;
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 3px 7px;
+    border-radius: 3px; margin-right: 6px; vertical-align: 2px;
+  }
+  .tag-transit  { background: var(--ink); color: var(--bg); }
+  .tag-transit-long { background: var(--alert); color: var(--bg); }
+  .tag-bus      { background: var(--v2); color: var(--bg); }
+  .tag-daytrip  { background: transparent; color: var(--spain); border: 1px solid var(--spain); }
+  .tag-daytrip-p { background: transparent; color: var(--portugal); border: 1px solid var(--portugal); }
+
+  /* ============ STAMP STATS ============ */
+  .stats {
+    margin-top: 44px; padding-top: 34px;
+    border-top: 2px solid var(--ink);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  }
+  .stamp {
+    border: 2px dashed var(--muted);
+    border-radius: 10px;
+    padding: 16px 10px 13px;
+    text-align: center;
+    color: var(--ink);
+    transform: rotate(var(--tilt, -1.5deg));
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    background: rgba(255,255,255,0.35);
+  }
+  .stamp:nth-child(2) { --tilt: 1.2deg; }
+  .stamp:nth-child(3) { --tilt: -0.8deg; }
+  .stamp:nth-child(4) { --tilt: 1.6deg; }
+  .stamp:hover { transform: rotate(0deg) scale(1.04); border-color: var(--ink); }
+  .stat-value {
+    font-family: var(--display);
+    font-size: 30px; font-weight: 700; line-height: 1;
+    display: block; margin-bottom: 6px; letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  footer {
+    margin: 64px 0 48px;
+    font-family: var(--mono);
+    font-size: 10.5px; color: var(--muted);
+    letter-spacing: 0.08em;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 700px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding: 48px 0 28px; }
+    .passes { grid-template-columns: 1fr; }
+    .compare th, .compare td { padding: 10px 12px; }
+    .day { grid-template-columns: 52px 1fr; gap: 14px; padding: 15px 0; }
+    .day-num { font-size: 24px; }
+    .day-body { padding-left: 14px; }
+    .day-plan { font-size: 14px; }
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat-value { font-size: 24px; }
+    .tab { padding: 11px 13px 13px; }
+    .tab-label { font-size: 13.5px; }
+    .pass-code { font-size: 21px; }
+    .pass-price { font-size: 20px; }
+    .fare-total b { font-size: 23px; }
+    .sec-head { margin: 40px 0 16px; }
+    .sky-divider { margin: 32px 0 -16px; }
+  }
+
+  /* ============ REDUCED MOTION ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001s !important;
+    }
+    html { scroll-behavior: auto; }
+    .day { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="eyebrow"><span class="blink"></span> Iberia 2026 · Flight Plan · 3 Variants</div>
+  <h1><span class="es">Spain</span> <span class="amp">&amp;</span> Portugal</h1>
+  <p class="tagline">Three ways to book the same trip. Compare the numbers, then dive into a variant. All fares include cabin + checked baggage.</p>
+
+</header>
+
+<!-- ============ COMPARISON ============ -->
+<div class="sec-head"><span class="sec-no">01</span><h2>Options</h2></div>
+
+<div class="compare">
+  <div class="compare-scroll">
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="v-head" data-v="v1">V1<br>Open Jaw</th>
+        <th class="v-head" data-v="v2">V2<br>RT + Bus</th>
+        <th class="v-head" data-v="v4">V4<br>Open Jaw + Lisbon</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="attr">Dates</td>
+        <td>Sep 17 → Oct 4</td>
+        <td>Sep 17 → Oct 5</td>
+        <td>Sep 16 → Oct 4</td>
+      </tr>
+      <tr>
+        <td class="attr">Trip length</td>
+        <td>17 nights</td>
+        <td>18 nights</td>
+        <td>18 nights</td>
+      </tr>
+      <tr>
+        <td class="attr">Intl. flight</td>
+        <td>Open jaw MAD → LIS</td>
+        <td>Roundtrip MAD</td>
+        <td>Open jaw MAD → LIS</td>
+      </tr>
+      <tr>
+        <td class="attr">Flight cost</td>
+        <td>₹78,021 <span class="warn-flag">18h35 out ⚠</span><span class="note">Sep 17 out ₹28.2k + Oct 3 back ₹49.8k</span></td>
+        <td>₹66,938 <span class="win">−₹11.1k</span><span class="note">Emirates RT, 13h20 / 13h55 via DXB</span></td>
+        <td>₹78,950<span class="note">Sep 16 out ₹29.1k + Oct 3 back ₹49.8k</span></td>
+      </tr>
+      <tr>
+        <td class="attr">Exit city</td>
+        <td>🇵🇹 Lisbon</td>
+        <td>🇪🇸 Madrid (via bus)</td>
+        <td>🇵🇹 Lisbon</td>
+      </tr>
+      <tr>
+        <td class="attr">Madrid nights</td>
+        <td>4</td>
+        <td>3 + 1 buffer</td>
+        <td>4</td>
+      </tr>
+      <tr>
+        <td class="attr">Seville nights</td>
+        <td>3</td>
+        <td>3</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td class="attr">Lisbon nights</td>
+        <td>2</td>
+        <td>2</td>
+        <td>3 <span class="win">+1</span></td>
+      </tr>
+      <tr>
+        <td class="attr">Overnight bus?</td>
+        <td>No</td>
+        <td>Yes (10pm Oct 2)</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td class="attr">Extra vacation day</td>
+        <td>—</td>
+        <td>+1 (Oct 5)</td>
+        <td>+1 (Sep 16)</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="sky-divider" aria-hidden="true"><span class="flyer">✈</span></div>
+
+<!-- ============ TABS ============ -->
+<div class="sec-head"><span class="sec-no">02</span><h2>Day by day</h2></div>
+
+<div class="tabbar-outer">
+  <div class="tabbar" role="tablist" aria-label="Trip variants">
+    <button class="tab" role="tab" id="tab-v1" aria-selected="true" aria-controls="panel-v1" data-v="v1" style="--tabc: var(--v1)">
+      <span class="tab-label">V1 · Open Jaw</span>
+      <span class="tab-sub">Sep 17 → Oct 4 · 🇪🇸 MAD → 🇵🇹 LIS</span>
+    </button>
+    <button class="tab" role="tab" id="tab-v2" aria-selected="false" aria-controls="panel-v2" data-v="v2" style="--tabc: var(--v2)">
+      <span class="tab-label">V2 · Roundtrip · Bus</span>
+      <span class="tab-sub">Sep 17 → Oct 5 · 🇪🇸 MAD ⇌ MAD</span>
+    </button>
+    <button class="tab" role="tab" id="tab-v4" aria-selected="false" aria-controls="panel-v4" data-v="v4" style="--tabc: var(--v4)">
+      <span class="tab-label">V4 · Open Jaw + Lisbon</span>
+      <span class="tab-sub">Sep 16 → Oct 4 · 🇪🇸 MAD → 🇵🇹 LIS</span>
+    </button>
+    <span class="tab-ink" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- =============================================== -->
+<!-- ================== PANEL V1 =================== -->
+<!-- =============================================== -->
+<section class="panel active" id="panel-v1" data-v="v1" role="tabpanel" aria-labelledby="tab-v1" style="--passc: var(--v1)">
+
+  <div class="panel-intro">
+    <strong>V1 · Open Jaw (MAD → LIS)</strong>
+    Shortest trip, cleanest exit. Fly in Madrid, fly out Lisbon Oct 3 (~3am arrival BLR Oct 4). No bus, no backtrack. The Sep 17 outbound is unusually long — worth checking alternatives before booking.
+  </div>
+
+  <div class="passes">
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Etihad Airways</span><span class="pass-kind">Outbound</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">04:35</div></div>
+        <div class="pass-mid"><span class="dur">18h 35m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via AUH · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇪🇸</span><div class="pass-code">MAD</div><div class="pass-time">19:40</div></div>
+      </div>
+      <div class="pass-warn">⚠ long layover in Abu Dhabi</div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Thu · Sep 17</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">₹28,210</span></div>
+    </article>
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Etihad Airways</span><span class="pass-kind">Return</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇵🇹</span><div class="pass-code">LIS</div><div class="pass-time">08:55</div></div>
+        <div class="pass-mid"><span class="dur">13h 50m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via AUH · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">03:15<sup>+1</sup></div></div>
+      </div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Sat · Oct 3</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">₹49,811</span></div>
+    </article>
+  </div>
+  <div class="fare-total">Total flights <b>₹78,021</b></div>
+
+  <div class="ribbon" aria-label="Route">
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Madrid</span><span class="stop-n">4 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Málaga</span><span class="stop-n">4 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Seville</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Porto</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Lisbon</span><span class="stop-n">2 nights</span></div>
+  </div>
+
+  <div class="days">
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">17</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">BLR → Madrid (same day)</span></div><div class="day-plan">Land Madrid evening. Check in, sleep.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">18</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Recovery day. City walk, Retiro, tapas in La Latina.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">19</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Prado + Reina Sofía, Mercado San Miguel for lunch, sunset from Templo de Debod.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">20</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip opt.</span><span class="place">Madrid · Toledo · Segovia</span></div><div class="day-plan">Third Madrid day. Rastro Sunday market OR Toledo / Segovia day trip.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">21</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Madrid → Málaga</span></div><div class="day-plan">Early AVE (~2h45m). Afternoon + evening in Málaga.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">22</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="place">Málaga</span></div><div class="day-plan">Picasso Museum, Alcazaba, Cathedral, beach walk.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">23</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Nerja</span></div><div class="day-plan">Nerja caves + Balcón de Europa + Frigiliana.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">24</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Ronda</span></div><div class="day-plan">Puente Nuevo, gorge, old town.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">25</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Málaga → Seville</span></div><div class="day-plan">Morning train (~2h45m). Wander Barrio Santa Cruz, Triana tapas at night.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">26</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Alcázar (book ahead), Cathedral + Giralda, Plaza de España at sunset.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">27</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Slow day — Metropol Parasol, Casa de Pilatos, flamenco evening.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">28</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit-long">Long haul</span><span class="place">Seville → Porto</span></div><div class="day-plan">Via Lisbon connection. Door-to-door ~8-9h. Land Porto evening.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">29</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="place">Porto</span></div><div class="day-plan">Livraria Lello, Clérigos, Ribeira, Gaia port cellars, Foz sunset.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">30</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip-p">Day trip</span><span class="place">Porto → Douro Valley</span></div><div class="day-plan">Small-group tour: Pinhão, wineries, river cruise.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">01</div><div class="day-mon">Oct · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Porto → Lisbon</span></div><div class="day-plan">Alfa Pendular (~2h50m). Afternoon Alfama + Baixa, first pastel de nata.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">02</div><div class="day-mon">Oct · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Lisbon</span></div><div class="day-plan">Only full day. Belém morning, Chiado + Bairro Alto afternoon, farewell dinner.</div></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">03</div><div class="day-mon">Oct · Sat</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Depart</span><span class="place">Lisbon → BLR</span></div><div class="day-plan">Last Lisbon morning. Flight out. Overnight in transit.</div></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">04</div><div class="day-mon">Oct · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">Bengaluru · ~3am</span></div><div class="day-plan">Home before sunrise.</div></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stamp"><span class="stat-value">16</span><span class="stat-label">Hotel nights</span></div>
+    <div class="stamp"><span class="stat-value">5</span><span class="stat-label">Base cities</span></div>
+    <div class="stamp"><span class="stat-value">3</span><span class="stat-label">Day trips</span></div>
+    <div class="stamp"><span class="stat-value">11 · 5</span><span class="stat-label">Spain · Portugal</span></div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- ================== PANEL V2 =================== -->
+<!-- =============================================== -->
+<section class="panel" id="panel-v2" data-v="v2" role="tabpanel" aria-labelledby="tab-v2" hidden style="--passc: var(--v2)">
+
+  <div class="panel-intro">
+    <strong>V2 · Roundtrip Madrid via Overnight Bus</strong>
+    Cheapest international flight — saves ₹11.1k vs V1. Trim Madrid from 4→3 nights, extend Seville to 3, then Lisbon → Madrid overnight bus Oct 2 night, full buffer day Oct 3, fly out Oct 4. Add ~€30-40 (₹3k) for the ALSA/Avanza overnight bus.
+  </div>
+
+  <div class="passes">
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Emirates</span><span class="pass-kind">Outbound</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">10:30</div></div>
+        <div class="pass-mid"><span class="dur">13h 20m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via DXB · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇪🇸</span><div class="pass-code">MAD</div><div class="pass-time">20:20</div></div>
+      </div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Thu · Sep 17</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">RT fare</span></div>
+    </article>
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Emirates</span><span class="pass-kind">Return</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇪🇸</span><div class="pass-code">MAD</div><div class="pass-time">15:25</div></div>
+        <div class="pass-mid"><span class="dur">13h 55m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via DXB · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">08:50<sup>+1</sup></div></div>
+      </div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Sun · Oct 4</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">RT fare</span></div>
+    </article>
+  </div>
+  <div class="fare-total">Roundtrip total <b>₹66,938</b></div>
+
+  <div class="ribbon" aria-label="Route">
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Madrid</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Málaga</span><span class="stop-n">4 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Seville</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Porto</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Lisbon</span><span class="stop-n">2 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Madrid</span><span class="stop-n">night bus + 1</span></div>
+  </div>
+
+  <div class="days">
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">17</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">BLR → Madrid (same day)</span></div><div class="day-plan">Land Madrid evening. Check in, sleep.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">18</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Recovery day. City walk, Retiro, tapas in La Latina.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">19</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Prado + Reina Sofía, Mercado San Miguel, sunset from Templo de Debod.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">20</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Madrid → Málaga</span></div><div class="day-plan">Early AVE. Afternoon + evening in Málaga.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">21</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Nerja</span></div><div class="day-plan">Nerja caves + Balcón de Europa + Frigiliana.</div><span class="day-note">SMART: Picasso closed Mondays, day-trip out.</span></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">22</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="place">Málaga</span></div><div class="day-plan">Picasso Museum (open Tue), Alcazaba, Cathedral, beach.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">23</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Ronda</span></div><div class="day-plan">Puente Nuevo, gorge, old town.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">24</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Málaga → Seville</span></div><div class="day-plan">Morning train. Wander Santa Cruz, Triana tapas evening.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">25</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Alcázar (book ahead), Cathedral + Giralda, Plaza de España sunset.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">26</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Slow strolling day — Santa Cruz labyrinth, Metropol setas, flamenco evening.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">27</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit-long">Long haul</span><span class="place">Seville → Porto</span></div><div class="day-plan">Via Lisbon connection. ~8-9h. Land Porto evening.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">28</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="place">Porto</span></div><div class="day-plan">Livraria Lello, Clérigos, Ribeira, Gaia port cellars, Foz sunset.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">29</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip-p">Day trip</span><span class="place">Porto → Douro Valley</span></div><div class="day-plan">Small-group tour: Pinhão, wineries, river cruise.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">30</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Porto → Lisbon</span></div><div class="day-plan">Alfa Pendular (~2h50m). Afternoon Alfama + Baixa.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">01</div><div class="day-mon">Oct · Thu</div></div><div class="day-body"><div class="day-city"><span class="place">Lisbon</span></div><div class="day-plan">Belém morning (Jerónimos, tower), Chiado + Bairro Alto afternoon.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">02</div><div class="day-mon">Oct · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Lisbon → bus</span></div><div class="day-plan">Second Lisbon day. Alfama deep, tram 28, Time Out Market. <strong>Board overnight bus 10pm.</strong></div><span class="day-note">TODO: check out morning, store bags at Sete Rios lockers.</span></div></div>
+  <div class="day" data-c="bus"><div class="day-date"><div class="day-num">03</div><div class="day-mon">Oct · Sat</div></div><div class="day-body"><div class="day-city"><span class="tag tag-bus">Bus arrives</span><span class="place">Madrid · 7am</span></div><div class="day-plan">Buffer day. Check in, shower, slow Madrid, easy dinner, early night.</div></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">04</div><div class="day-mon">Oct · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Depart</span><span class="place">Madrid → BLR</span></div><div class="day-plan">Fly out. Overnight transit.</div></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">05</div><div class="day-mon">Oct · Mon</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">Bengaluru</span></div><div class="day-plan">Land. Home.</div></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stamp"><span class="stat-value">16</span><span class="stat-label">Hotel nights</span></div>
+    <div class="stamp"><span class="stat-value">5</span><span class="stat-label">Base cities</span></div>
+    <div class="stamp"><span class="stat-value">3</span><span class="stat-label">Day trips</span></div>
+    <div class="stamp"><span class="stat-value">11 · 5</span><span class="stat-label">Spain · Portugal</span></div>
+  </div>
+</section>
+
+<!-- =============================================== -->
+<!-- ================== PANEL V4 =================== -->
+<!-- =============================================== -->
+<section class="panel" id="panel-v4" data-v="v4" role="tabpanel" aria-labelledby="tab-v4" hidden style="--passc: var(--v4)">
+
+  <div class="panel-intro">
+    <strong>V4 · Open Jaw + Extra Lisbon</strong>
+    Like V1 but shifted a day earlier. Sep 16 start, Oct 3 fly out Lisbon (~3am BLR Oct 4). Extra day goes to Lisbon (3 nights, 2 full days). No bus, roomiest Portugal ending. For +₹929 vs V1 you gain: a normal 13h10 outbound (instead of 18h35), an extra Lisbon night, and one more vacation day.
+  </div>
+
+  <div class="passes">
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Etihad · Akasa Air</span><span class="pass-kind">Outbound</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">10:00</div></div>
+        <div class="pass-mid"><span class="dur">13h 10m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via AUH · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇪🇸</span><div class="pass-code">MAD</div><div class="pass-time">19:40</div></div>
+      </div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Wed · Sep 16</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">₹29,139</span></div>
+    </article>
+    <article class="pass">
+      <div class="pass-top"><span class="pass-airline">Etihad Airways</span><span class="pass-kind">Return</span></div>
+      <div class="pass-route">
+        <div class="pass-ap"><span class="pass-flag">🇵🇹</span><div class="pass-code">LIS</div><div class="pass-time">08:55</div></div>
+        <div class="pass-mid"><span class="dur">13h 50m</span><div class="track"><span class="mini-plane">✈</span></div><span class="via">via AUH · 1 stop</span></div>
+        <div class="pass-ap"><span class="pass-flag">🇮🇳</span><div class="pass-code">BLR</div><div class="pass-time">03:15<sup>+1</sup></div></div>
+      </div>
+      <div class="pass-tear"></div>
+      <div class="pass-foot"><span class="pass-date">Sat · Oct 3</span><span class="pass-bags">🧳 cabin ✓ checked ✓</span><span class="pass-barcode"></span><span class="pass-price">₹49,811</span></div>
+    </article>
+  </div>
+  <div class="fare-total">Total flights <b>₹78,950</b></div>
+
+  <div class="ribbon" aria-label="Route">
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Madrid</span><span class="stop-n">4 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Málaga</span><span class="stop-n">4 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="spain"><span class="stop-flag">🇪🇸</span><span class="stop-dot"></span><span class="stop-name">Seville</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Porto</span><span class="stop-n">3 nights</span></div>
+    <div class="leg"></div>
+    <div class="stop" data-c="portugal"><span class="stop-flag">🇵🇹</span><span class="stop-dot"></span><span class="stop-name">Lisbon</span><span class="stop-n">3 nights</span></div>
+  </div>
+
+  <div class="days">
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">16</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">BLR → Madrid (same day)</span></div><div class="day-plan">Land Madrid evening. Check in, sleep.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">17</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Recovery. City walk, Retiro, tapas.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">18</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Madrid</span></div><div class="day-plan">Prado + Reina Sofía, Mercado San Miguel, Debod sunset.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">19</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip opt.</span><span class="place">Madrid · Toledo · Segovia</span></div><div class="day-plan">Third Madrid day. Deeper Madrid OR Toledo / Segovia day trip.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">20</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Madrid → Málaga</span></div><div class="day-plan">Early AVE. Afternoon in Málaga.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">21</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Nerja</span></div><div class="day-plan">Nerja caves + Balcón de Europa + Frigiliana.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">22</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="place">Málaga</span></div><div class="day-plan">Picasso Museum, Alcazaba, Cathedral, beach.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">23</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip">Day trip</span><span class="place">Málaga → Ronda</span></div><div class="day-plan">Puente Nuevo, gorge, old town.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">24</div><div class="day-mon">Sep · Thu</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Málaga → Seville</span></div><div class="day-plan">Morning train. Wander Santa Cruz, Triana tapas.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">25</div><div class="day-mon">Sep · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Alcázar, Cathedral, Plaza de España sunset.</div></div></div>
+  <div class="day" data-c="spain"><div class="day-date"><div class="day-num">26</div><div class="day-mon">Sep · Sat</div></div><div class="day-body"><div class="day-city"><span class="place">Seville</span></div><div class="day-plan">Slow strolling day — Santa Cruz, Metropol setas, flamenco.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">27</div><div class="day-mon">Sep · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit-long">Long haul</span><span class="place">Seville → Porto</span></div><div class="day-plan">Via Lisbon connection. ~8-9h. Porto evening.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">28</div><div class="day-mon">Sep · Mon</div></div><div class="day-body"><div class="day-city"><span class="place">Porto</span></div><div class="day-plan">Livraria Lello, Clérigos, Ribeira, Gaia, Foz sunset.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">29</div><div class="day-mon">Sep · Tue</div></div><div class="day-body"><div class="day-city"><span class="tag tag-daytrip-p">Day trip</span><span class="place">Porto → Douro Valley</span></div><div class="day-plan">Wineries, river cruise.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">30</div><div class="day-mon">Sep · Wed</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Move</span><span class="place">Porto → Lisbon</span></div><div class="day-plan">Alfa Pendular. Afternoon Alfama + Baixa.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">01</div><div class="day-mon">Oct · Thu</div></div><div class="day-body"><div class="day-city"><span class="place">Lisbon</span></div><div class="day-plan">First full day. Belém, Chiado + Bairro Alto, miradouro sunset.</div></div></div>
+  <div class="day" data-c="portugal"><div class="day-date"><div class="day-num">02</div><div class="day-mon">Oct · Fri</div></div><div class="day-body"><div class="day-city"><span class="place">Lisbon</span></div><div class="day-plan">Second full day. Tram 28, LX Factory, or Sintra day trip if you want it.</div><span class="day-note">SINTRA VIABLE HERE: two Lisbon days mean you can spend one on Sintra without stress.</span></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">03</div><div class="day-mon">Oct · Sat</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Depart</span><span class="place">Lisbon → BLR</span></div><div class="day-plan">Last Lisbon morning. Flight out. Overnight in transit.</div></div></div>
+  <div class="day" data-c="transit"><div class="day-date"><div class="day-num">04</div><div class="day-mon">Oct · Sun</div></div><div class="day-body"><div class="day-city"><span class="tag tag-transit">Arrive</span><span class="place">Bengaluru · ~3am</span></div><div class="day-plan">Home before sunrise.</div></div></div>
+  </div>
+
+  <div class="stats">
+    <div class="stamp"><span class="stat-value">17</span><span class="stat-label">Hotel nights</span></div>
+    <div class="stamp"><span class="stat-value">5</span><span class="stat-label">Base cities</span></div>
+    <div class="stamp"><span class="stat-value">3</span><span class="stat-label">Day trips</span></div>
+    <div class="stamp"><span class="stat-value">11 · 6</span><span class="stat-label">Spain · Portugal</span></div>
+  </div>
+</section>
+
+<div class="sky-divider" aria-hidden="true"><span class="flyer">✈</span></div>
+
+<footer>
+  <span>Iberia 2026 · fares checked Jul 27, 2026 on Skyscanner · cabin + checked bag included</span>
+  <span>🇮🇳 BLR ✈ MAD 🇪🇸 · 🇵🇹 LIS ✈ BLR 🇮🇳</span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var ink = document.querySelector('.tab-ink');
+  var bar = document.querySelector('.tabbar');
+
+  function moveInk(tab) {
+    var color = getComputedStyle(tab).getPropertyValue('--tabc');
+    ink.style.width = tab.offsetWidth + 'px';
+    ink.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+    ink.style.background = color || 'var(--ink)';
+  }
+
+  function select(tab) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    panels.forEach(function (p) {
+      var active = p.id === tab.getAttribute('aria-controls');
+      p.classList.toggle('active', active);
+      if (active) { p.hidden = false; } else { p.hidden = true; }
+    });
+    moveInk(tab);
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    observeDays();
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { select(tab); });
+  });
+
+  // Keyboard navigation for tabs
+  bar.addEventListener('keydown', function (e) {
+    var i = tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+    if (e.key === 'ArrowRight') { select(tabs[(i + 1) % tabs.length]); tabs[(i + 1) % tabs.length].focus(); }
+    if (e.key === 'ArrowLeft')  { select(tabs[(i - 1 + tabs.length) % tabs.length]); tabs[(i - 1 + tabs.length) % tabs.length].focus(); }
+  });
+
+  // Scroll-reveal for day rows
+  var observer = null;
+  function observeDays() {
+    if (observer) observer.disconnect();
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rows = document.querySelectorAll('.panel.active .day');
+    if (reduced || !('IntersectionObserver' in window)) {
+      rows.forEach(function (r) { r.classList.add('in'); });
+      return;
+    }
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    rows.forEach(function (r, idx) {
+      r.style.transitionDelay = Math.min(idx * 30, 240) + 'ms';
+      observer.observe(r);
+    });
+  }
+
+  // Init
+  var initial = tabs[0];
+  moveInk(initial);
+  observeDays();
+  window.addEventListener('resize', function () {
+    var current = tabs.find(function (t) { return t.getAttribute('aria-selected') === 'true'; });
+    if (current) moveInk(current);
+  });
+})();
+</script>
+
+</body>
+</html>
